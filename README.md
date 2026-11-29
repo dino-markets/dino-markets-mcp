@@ -1,0 +1,63 @@
+# dino.markets MCP server
+
+Sports odds API for developers and AI agents, with prices from sportsbooks and prediction markets. Connect it over REST or MCP, free to start.
+
+This repository holds the setup for the hosted MCP server. The server itself runs at:
+
+```
+https://api.dino.markets/mcp
+```
+
+Transport is Streamable HTTP. Sign in with a dino.markets account when your AI app asks (OAuth), or send your API key as `Authorization: Bearer <key>`. Get a free key at https://dino.markets/signup. The free plan needs no card.
+
+## Connect
+
+**Claude:** Settings, Connectors, Add custom connector, then paste `https://api.dino.markets/mcp`.
+
+**Cursor** (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "dino": { "url": "https://api.dino.markets/mcp" }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "dino": { "type": "http", "url": "https://api.dino.markets/mcp" }
+  }
+}
+```
+
+**Gemini CLI:** `gemini extensions install https://github.com/michaelmustopo/dino-markets-mcp`
+
+**Any other client:** point it at `https://api.dino.markets/mcp` with the header `Authorization: Bearer <your API key>`.
+
+## What you can ask
+
+- "What are the odds for tonight's NBA games?"
+- "Compare the moneyline for this game across books."
+- "Which leagues does dino.markets cover?"
+
+The tools only read odds. dino.markets does not take bets.
+
+## Pricing
+
+A call that returns prices costs one credit. Lists of leagues, books and games are free. Plans: https://dino.markets/pricing
+
+## Links
+
+- Docs: https://dino.markets/docs/mcp
+- REST API reference: https://dino.markets/docs
+- OpenAPI: https://api.dino.markets/v2/openapi.json
+- Official MCP Registry: `markets.dino/mcp`
+- Support: support@dino.markets
+
+## License
+
+MIT for the files in this repository.
