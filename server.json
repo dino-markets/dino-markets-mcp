@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "markets.dino/mcp",
+  "title": "dino.markets",
+  "description": "Sports odds API for developers and AI agents, with prices from sportsbooks and prediction markets.",
+  "websiteUrl": "https://dino.markets",
+  "icons": [
+    {
+      "src": "https://dino.markets/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "3.0.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.dino.markets/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your dino.markets API key. Get a free key at https://dino.markets/signup",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/michaelmustopo/dino-markets-mcp",
+    "source": "github"
+  }
+}
