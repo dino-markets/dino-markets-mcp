@@ -1,0 +1,10 @@
+{
+  "name": "dino-markets",
+  "version": "1.0.0",
+  "description": "Sports odds from sportsbooks and prediction markets",
+  "mcpServers": {
+    "dino": {
+      "httpUrl": "https://api.dino.markets/mcp"
+    }
+  }
+}
