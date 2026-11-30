@@ -1,10 +1,25 @@
 {
   "name": "dino-markets",
+  "displayName": "dino.markets",
   "description": "Sports odds API for developers and AI agents, with prices from sportsbooks and prediction markets. Skills to fetch odds, shop lines, find arbitrage and work out bet maths.",
   "version": "1.0.0",
-  "author": { "name": "dino.markets", "email": "support@dino.markets", "url": "https://dino.markets" },
+  "author": {
+    "name": "dino.markets",
+    "email": "support@dino.markets",
+    "url": "https://dino.markets"
+  },
   "homepage": "https://dino.markets",
   "repository": "https://github.com/michaelmustopo/dino-markets-mcp",
   "license": "MIT",
-  "keywords": ["sports", "odds", "betting", "prediction-markets", "api"]
+  "keywords": [
+    "sports",
+    "odds",
+    "betting",
+    "prediction-markets",
+    "api"
+  ],
+  "documentationUrl": "https://dino.markets/docs",
+  "privacyPolicyUrl": "https://dino.markets/privacy",
+  "termsOfServiceUrl": "https://dino.markets/terms",
+  "supportUrl": "mailto:support@dino.markets"
 }
