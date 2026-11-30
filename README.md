@@ -38,6 +38,19 @@ Transport is Streamable HTTP. Sign in with a dino.markets account when your AI a
 
 **Any other client:** point it at `https://api.dino.markets/mcp` with the header `Authorization: Bearer <your API key>`.
 
+## Skills
+
+Agent skills that work with the same API key:
+
+- `sports-odds`: get odds, games, leagues and books.
+- `line-shopping`: the best price on each side across books.
+- `arbitrage-finder`: price gaps between books and the stake split.
+- `bet-calculator`: parlay, round robin, teaser, hedge, Kelly, expected value and no-vig maths, each with a free calculator at https://dino.markets/tools/odds-calculator/
+
+**Claude Code:** `/plugin marketplace add michaelmustopo/dino-markets-mcp`, then `/plugin install dino-markets@dino-markets`.
+
+**Any agent that reads skills:** `npx skills add michaelmustopo/dino-markets-mcp`, or copy a folder from `skills/` into your agent's skills folder.
+
 ## What you can ask
 
 - "What are the odds for tonight's NBA games?"
@@ -60,4 +73,4 @@ A call that returns prices costs one credit. Lists of leagues, books and games a
 
 ## License
 
-MIT for the files in this repository.
+MIT for the files in this repository, skills included.

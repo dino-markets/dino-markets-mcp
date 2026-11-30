@@ -1,0 +1,15 @@
+{
+  "name": "dino-markets",
+  "description": "Skills for the dino.markets sports odds API.",
+  "owner": {
+    "name": "dino.markets",
+    "email": "support@dino.markets"
+  },
+  "plugins": [
+    {
+      "name": "dino-markets",
+      "source": "./",
+      "description": "Sports odds API for developers and AI agents, with prices from sportsbooks and prediction markets. Skills to fetch odds, shop lines, find arbitrage and work out bet maths."
+    }
+  ]
+}
