@@ -1,0 +1,287 @@
+{
+  "tools": [
+    {
+      "name": "get_odds",
+      "title": "Get odds",
+      "description": "Games with their books, markets and prices: one league, or the games named by event_ids. 1 credit per call, up to 100 games; an answer with no prices is free. A named game that finished in the last 72 hours comes with its score and no prices, and a merged id answers with the surviving game. Example: league \"nba\", markets [\"moneyline\"], limit 5.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "alternates": {
+            "default": false,
+            "description": "true adds the non-main lines of spread, total, team total, corner and player markets, each marked main false. Default false: main lines only.",
+            "type": "boolean"
+          },
+          "books": {
+            "description": "Book keys from list_coverage. Default: every book.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cursor": {
+            "description": "The next_cursor of the previous answer, unchanged.",
+            "type": "string"
+          },
+          "event_ids": {
+            "description": "Event ids, at most 100, each 32 characters. With no league, the ids are looked up in every league.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "league": {
+            "description": "League key from list_coverage. Required unless event_ids is given. Example: \"nba\".",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "description": "Games per page.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "markets": {
+            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total and corners_spread are soccer markets that come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
+            "items": {
+              "enum": [
+                "moneyline",
+                "moneyline_3way",
+                "spread",
+                "total",
+                "outright",
+                "both_teams_to_score",
+                "draw_no_bet",
+                "double_chance",
+                "corners_total",
+                "corners_spread",
+                "team_total",
+                "player_points",
+                "player_rebounds",
+                "player_assists",
+                "player_threes",
+                "player_pass_yds",
+                "player_rush_yds",
+                "player_reception_yds",
+                "player_receptions",
+                "player_anytime_td",
+                "player_goals",
+                "player_shots_on_goal",
+                "player_total_saves",
+                "player_goal_scorer_anytime",
+                "player_points_rebounds_assists",
+                "player_pass_attempts",
+                "player_pass_completions",
+                "player_pass_tds",
+                "player_1st_td",
+                "player_double_double"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "period": {
+            "default": "game",
+            "description": "Which part of the game the markets cover: game (the full game), h1 or h2 (halves), q1 to q4 (quarters), p1 to p3 (periods), or all for every part we hold. Each market says its own period.",
+            "enum": [
+              "game",
+              "h1",
+              "h2",
+              "q1",
+              "q2",
+              "q3",
+              "q4",
+              "p1",
+              "p2",
+              "p3",
+              "all"
+            ],
+            "type": "string"
+          },
+          "region": {
+            "description": "Keep only the books of one region. With books, both must match. A region with no book answers empty and free.",
+            "enum": [
+              "us",
+              "us2",
+              "uk",
+              "eu",
+              "au",
+              "ca",
+              "us_dfs",
+              "us_ex",
+              "fr",
+              "se",
+              "fi",
+              "asia",
+              "africa"
+            ],
+            "type": "string"
+          },
+          "start_after": {
+            "description": "Only games that start at or after this time, RFC 3339, such as 2026-11-30T00:00:00Z.",
+            "type": "string"
+          },
+          "start_before": {
+            "description": "Only games that start at or before this time, RFC 3339, such as 2026-11-30T00:00:00Z.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Which games: scheduled, live, finished or all. Default: scheduled and live, plus any finished game named in event_ids. finished lists games that started in the last 72 hours and are over, newest first, with their final score. all lists all three, oldest start first.",
+            "enum": [
+              "scheduled",
+              "live",
+              "finished",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get odds"
+      }
+    },
+    {
+      "name": "list_events",
+      "title": "List events",
+      "description": "Games without prices: one league, or the games named by event_ids, each with its id, teams, start time, status and score (null when none is known). Free. markets is checked but does not narrow the list. Example: league \"nba\".",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "books": {
+            "description": "Book keys from list_coverage. Default: every book.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cursor": {
+            "description": "The next_cursor of the previous answer, unchanged.",
+            "type": "string"
+          },
+          "event_ids": {
+            "description": "Event ids, at most 100, each 32 characters. With no league, the ids are looked up in every league.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "league": {
+            "description": "League key from list_coverage. Required unless event_ids is given. Example: \"nba\".",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "description": "Games per page.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "markets": {
+            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total and corners_spread are soccer markets that come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
+            "items": {
+              "enum": [
+                "moneyline",
+                "moneyline_3way",
+                "spread",
+                "total",
+                "outright",
+                "both_teams_to_score",
+                "draw_no_bet",
+                "double_chance",
+                "corners_total",
+                "corners_spread",
+                "team_total",
+                "player_points",
+                "player_rebounds",
+                "player_assists",
+                "player_threes",
+                "player_pass_yds",
+                "player_rush_yds",
+                "player_reception_yds",
+                "player_receptions",
+                "player_anytime_td",
+                "player_goals",
+                "player_shots_on_goal",
+                "player_total_saves",
+                "player_goal_scorer_anytime",
+                "player_points_rebounds_assists",
+                "player_pass_attempts",
+                "player_pass_completions",
+                "player_pass_tds",
+                "player_1st_td",
+                "player_double_double"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "region": {
+            "description": "Keep only the books of one region. With books, both must match. A region with no book answers empty and free.",
+            "enum": [
+              "us",
+              "us2",
+              "uk",
+              "eu",
+              "au",
+              "ca",
+              "us_dfs",
+              "us_ex",
+              "fr",
+              "se",
+              "fi",
+              "asia",
+              "africa"
+            ],
+            "type": "string"
+          },
+          "start_after": {
+            "description": "Only games that start at or after this time, RFC 3339, such as 2026-11-30T00:00:00Z.",
+            "type": "string"
+          },
+          "start_before": {
+            "description": "Only games that start at or before this time, RFC 3339, such as 2026-11-30T00:00:00Z.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Which games: scheduled, live, finished or all. Default: scheduled and live, plus any finished game named in event_ids. finished lists games that started in the last 72 hours and are over, newest first, with their final score. all lists all three, oldest start first.",
+            "enum": [
+              "scheduled",
+              "live",
+              "finished",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List events"
+      }
+    },
+    {
+      "name": "list_coverage",
+      "title": "List coverage",
+      "description": "Every league and book key the other tools accept. Leagues come with sport, name, kind (game or outright) and has_scores; books with the regions that select them. Free.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List coverage"
+      }
+    }
+  ]
+}

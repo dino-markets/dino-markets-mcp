@@ -1,0 +1,26 @@
+{
+  "name": "dino-markets-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server for the dino.markets sports odds API. It passes your AI tool's calls to the hosted server with your API key.",
+  "private": true,
+  "license": "MIT",
+  "author": "dino.markets <support@dino.markets> (https://dino.markets)",
+  "homepage": "https://dino.markets/docs/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dino-markets/dino-markets-mcp.git"
+  },
+  "type": "module",
+  "bin": {
+    "dino-markets-mcp": "src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}
