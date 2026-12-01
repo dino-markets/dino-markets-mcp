@@ -34,6 +34,8 @@ Transport is Streamable HTTP. Sign in with a dino.markets account when your AI a
 }
 ```
 
+**Kiro:** [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=dino&config=%7B%22url%22%3A%22https%3A%2F%2Fapi.dino.markets%2Fmcp%22%7D)
+
 **Gemini CLI:** `gemini extensions install https://github.com/michaelmustopo/dino-markets-mcp`
 
 **Any other client:** point it at `https://api.dino.markets/mcp` with the header `Authorization: Bearer <your API key>`.
@@ -70,6 +72,7 @@ A call that returns prices costs one credit. Lists of leagues, books and games a
 - OpenAPI: https://api.dino.markets/v2/openapi.json
 - Official MCP Registry: `markets.dino/mcp`
 - Support: support@dino.markets
+- Privacy policy: https://dino.markets/privacy
 
 ## License
 
