@@ -1,5 +1,7 @@
 # dino.markets MCP server
 
+[![dino-markets/dino-markets-mcp MCP server](https://glama.ai/mcp/servers/dino-markets/dino-markets-mcp/badges/score.svg)](https://glama.ai/mcp/servers/dino-markets/dino-markets-mcp)
+
 Sports odds API for developers and AI agents, with prices from sportsbooks and prediction markets. Connect it over REST or MCP, free to start.
 
 This repository holds the setup for the hosted MCP server and a small program that gives you the same tools from your own computer. Use whichever your AI app supports.
