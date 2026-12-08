@@ -25,14 +25,14 @@ Never ask the user to paste a key into the chat, and never put a key in chat, a 
 |---|---|---|
 | `GET /v2/leagues` | League values to pass as `league` | Free, with a key |
 | `GET /v2/books` | Books and their regions | Free, with a key |
-| `GET /v2/events?league=…` | Upcoming games with their ids | Free, with a key |
-| `GET /v2/odds?league=…` | Prices per book, market and side (leave out `markets` for the main lines) | 1 credit |
+| `GET /v2/events?league=…` | Upcoming games with their ids | 1 credit for each game listed |
+| `GET /v2/odds?league=…` | Prices per book, market and side (leave out `markets` for the main lines) | 1 credit for each game returned with prices |
 
 Send `Authorization: Bearer $DINO_API_KEY`. Useful parameters on `/v2/odds`: `books` or `region` to limit books, `event_ids` (up to 100 games, any leagues), `limit` (up to 100), `markets` to pick markets (soccer's winner market is `moneyline_3way`), `period` for a half, quarter or period, `alternates=true` for other lines, and `player_…` keys in `markets` for props.
 
 ## Use the answer well
 
-- One call that returns prices costs 1 credit whatever it holds, so ask for a whole league with a high `limit` instead of many small calls.
+- Each game returned with prices costs 1 credit, whatever books and markets it holds, so `books` and `markets` do not save credits. Ask only for the games you need with `event_ids`, `limit` and the time filters. A call that costs more than the key has left is refused with `429 quota_exceeded` and nothing is taken.
 - Every outcome has `price` (a decimal string) and `american` (empty at 1.000 or below). Quote the format the user thinks in.
 - Tell the user how many credits a task used. On out of credits or a `429`, stop and tell them; never retry in a loop.
 - Quote each price with its book and `updated_at`. Prices move.

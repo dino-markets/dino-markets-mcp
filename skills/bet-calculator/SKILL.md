@@ -10,7 +10,7 @@ Fetch prices as in the `sports-odds` skill (`https://dino.markets/connect.md`), 
 Work from the decimal `price`: what a stake of 1 returns, stake included. It is rounded to 3 decimals, so a result can differ from the calculator by a few cents: say "about".
 
 - Only use books the user can bet at: pass `books` or `region` (`us`, `uk`, `eu`, `au`, `ca` and others). Name exchange and prediction market prices as such; they carry commission or fees.
-- Fetching: get game ids free from `GET https://api.dino.markets/v2/events`, then one `GET https://api.dino.markets/v2/odds` with `event_ids` (up to 100 games, any leagues) and `limit=100` costs 1 credit for every leg. Each extra page costs 1 credit.
+- Fetching: one `GET https://api.dino.markets/v2/odds` with `event_ids` (up to 100 games, any leagues) returns every leg, at 1 credit for each game with prices. `GET https://api.dino.markets/v2/events` lists game ids at 1 credit for each game listed.
 - dino has no win-chance forecasts. The no-vig chance from a sharp book is the market's view, not an edge; EV or Kelly built on it only measures price gaps between books.
 - `updated_at` is when dino first saw that price, not when the book last confirmed it. Show the stake, the result and every price with its book and `updated_at`. Prices move before a bet is placed.
 - The calculator pages open with sample prices that can be hours old. Tell the user to type in the prices you used; never call the pre-filled numbers live.

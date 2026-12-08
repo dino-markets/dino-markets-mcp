@@ -144,7 +144,7 @@ The tools only read odds. dino.markets does not take bets.
 
 ## Pricing
 
-A call that returns prices costs one credit. Lists of leagues, books and games are free. Plans: https://dino.markets/pricing
+A call for current prices costs 1 credit for each game it returns with prices. The list of games costs 1 credit for each game listed. The lists of leagues and books are free. Plans: https://dino.markets/pricing
 
 ## Links
 

@@ -3,13 +3,13 @@
     {
       "name": "get_odds",
       "title": "Get odds",
-      "description": "Games with their books, markets and prices: one league, or the games named by event_ids. 1 credit per call, up to 100 games; an answer with no prices is free. A named game that finished in the last 72 hours comes with its score and no prices, and a merged id answers with the surviving game. Example: league \"nba\", markets [\"moneyline\"], limit 5.",
+      "description": "Games with their books, markets and prices: one league, or the games named by event_ids. 1 credit per returned game with prices, up to 100 games (12 priced games cost 12 credits); an answer with no prices is free. A named game that finished in the last 72 hours comes with its score and no prices, and a merged id answers with the surviving game. Example: league \"nba\", markets [\"moneyline\"], limit 5.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "alternates": {
             "default": false,
-            "description": "true adds the non-main lines of spread, total, team total, corner and player markets, each marked main false. Default false: main lines only.",
+            "description": "true adds the non-main lines of spread, total, team total, corner, card, set handicap and player markets, each marked main false. Default false: main lines only.",
             "type": "boolean"
           },
           "books": {
@@ -42,7 +42,7 @@
             "type": "integer"
           },
           "markets": {
-            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total and corners_spread are soccer markets that come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
+            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total, corners_spread, cards_total, cards_spread and correct_score are soccer markets that come only when named here; a correct_score outcome is named home goals first, as \"2-1\". cards_total and cards_spread count cards by each book's own rule: SportyBet and Betika count a yellow card as 1 and a red card as 2. set_spread is a tennis match's handicap in sets and comes only when named here. halftime_fulltime is a soccer game's half-time and full-time result together: nine outcomes named \"<half>/<full>\", each part a team or Draw, as \"Chelsea/Draw\". odd_even_total is whether a game's goals add up odd or even, with the outcomes Odd and Even; period=h1 gives the first half. Both come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
             "items": {
               "enum": [
                 "moneyline",
@@ -56,6 +56,12 @@
                 "corners_total",
                 "corners_spread",
                 "team_total",
+                "correct_score",
+                "cards_total",
+                "cards_spread",
+                "set_spread",
+                "halftime_fulltime",
+                "odd_even_total",
                 "player_points",
                 "player_rebounds",
                 "player_assists",
@@ -82,7 +88,7 @@
           },
           "period": {
             "default": "game",
-            "description": "Which part of the game the markets cover: game (the full game), h1 or h2 (halves), q1 to q4 (quarters), p1 to p3 (periods), or all for every part we hold. Each market says its own period.",
+            "description": "Which part of the game the markets cover: game (the full game), h1 or h2 (halves), q1 to q4 (quarters), p1 to p3 (periods), s1 (the first set of a tennis match), or all for every part we hold. Each market says its own period.",
             "enum": [
               "game",
               "h1",
@@ -94,6 +100,7 @@
               "p1",
               "p2",
               "p3",
+              "s1",
               "all"
             ],
             "type": "string"
@@ -129,8 +136,17 @@
             "description": "Which games: scheduled, live, finished or all. Default: scheduled and live, plus any finished game named in event_ids. finished lists games that started in the last 72 hours and are over, newest first, with their final score. all lists all three, oldest start first.",
             "enum": [
               "scheduled",
+              "delayed",
               "live",
+              "suspended",
               "finished",
+              "postponed",
+              "cancelled",
+              "abandoned",
+              "retired",
+              "walkover",
+              "ended",
+              "removed",
               "all"
             ],
             "type": "string"
@@ -148,7 +164,7 @@
     {
       "name": "list_events",
       "title": "List events",
-      "description": "Games without prices: one league, or the games named by event_ids, each with its id, teams, start time, status and score (null when none is known). Free. markets is checked but does not narrow the list. Example: league \"nba\".",
+      "description": "Games without prices: one league, or the games named by event_ids, each with its id, teams, start time, status and score (null when none is known). 1 credit per game listed; an empty list is free. markets is checked but does not narrow the list. Example: league \"nba\".",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -182,7 +198,7 @@
             "type": "integer"
           },
           "markets": {
-            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total and corners_spread are soccer markets that come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
+            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total, corners_spread, cards_total, cards_spread and correct_score are soccer markets that come only when named here; a correct_score outcome is named home goals first, as \"2-1\". cards_total and cards_spread count cards by each book's own rule: SportyBet and Betika count a yellow card as 1 and a red card as 2. set_spread is a tennis match's handicap in sets and comes only when named here. halftime_fulltime is a soccer game's half-time and full-time result together: nine outcomes named \"<half>/<full>\", each part a team or Draw, as \"Chelsea/Draw\". odd_even_total is whether a game's goals add up odd or even, with the outcomes Odd and Even; period=h1 gives the first half. Both come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
             "items": {
               "enum": [
                 "moneyline",
@@ -196,6 +212,12 @@
                 "corners_total",
                 "corners_spread",
                 "team_total",
+                "correct_score",
+                "cards_total",
+                "cards_spread",
+                "set_spread",
+                "halftime_fulltime",
+                "odd_even_total",
                 "player_points",
                 "player_rebounds",
                 "player_assists",
@@ -251,8 +273,17 @@
             "description": "Which games: scheduled, live, finished or all. Default: scheduled and live, plus any finished game named in event_ids. finished lists games that started in the last 72 hours and are over, newest first, with their final score. all lists all three, oldest start first.",
             "enum": [
               "scheduled",
+              "delayed",
               "live",
+              "suspended",
               "finished",
+              "postponed",
+              "cancelled",
+              "abandoned",
+              "retired",
+              "walkover",
+              "ended",
+              "removed",
               "all"
             ],
             "type": "string"

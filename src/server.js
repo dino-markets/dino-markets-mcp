@@ -27,8 +27,8 @@ const saved = readJSON('./tools.json');
 
 const instructions =
   'dino.markets: odds from sportsbooks and prediction markets.\n' +
-  'Use list_coverage (free) to find league and book keys, list_events (free) to find games and their ids, ' +
-  "and get_odds for prices of one league's games or of games named by event_ids (1 credit per call, up to 100 games).\n" +
+  'Use list_coverage (free) to find league and book keys, list_events (1 credit for each game listed) to find games and their ids, ' +
+  "and get_odds for prices of one league's games or of games named by event_ids (1 credit for each game returned with prices, up to 100 games).\n" +
   "Every tool call needs a dino.markets API key in this server's DINO_API_KEY setting.";
 
 const statusCodes = { 401: 'unauthorized', 402: 'payment_required', 429: 'rate_limited' };

@@ -10,7 +10,7 @@ Connect and call the API as in the `sports-odds` skill (`https://dino.markets/co
 ## Steps
 
 1. Ask which books the user can bet at, or their region, and pass `books` or `region`. An arb at a book they cannot use is no arb.
-2. Get game ids free (with a key) from `GET https://api.dino.markets/v2/events?league=…`, then one `GET https://api.dino.markets/v2/odds` with `event_ids` (up to 100 games) and `limit=100` (1 credit).
+2. One `GET https://api.dino.markets/v2/odds?league=…` returns the games with every book, at 1 credit for each game with prices (up to 100 games a call). To check named games, put their ids in `event_ids`.
 3. For each market and line, take the best `price` on each side across books (all three sides where there is a draw). Compare only the same line.
 4. Sum = the sides' 1 / price. Under 1 is an arbitrage; the margin is 1 - sum.
 5. Stake on a side = total stake x (1 / price) / sum, rounded to the cent. Every result then returns about total stake / sum.
