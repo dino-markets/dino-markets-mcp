@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dino | NBA Moneyline Dashboard"
+  short_description: "Build a portable NBA moneyline page for two sportsbooks"
+  default_prompt: "Use $build-odds-dashboard to make a portable NBA dashboard from the fictional sample with decimal and American prices."

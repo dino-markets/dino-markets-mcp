@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dino | Premier League 1X2 Comparison"
+  short_description: "Compare EPL home, draw and away odds by sportsbook"
+  default_prompt: "Use $compare-sports-odds to show full-time EPL prices from assets/epl-ties.json with timestamps, tied leaders and the paused book."

@@ -1,6 +1,6 @@
 {
   "name": "dino-markets",
-  "description": "Skills for the dino.markets sports odds API.",
+  "description": "Offline odds analysis and sports odds API skills from dino.markets.",
   "owner": {
     "name": "dino.markets",
     "email": "support@dino.markets"
@@ -9,7 +9,7 @@
     {
       "name": "dino-markets",
       "source": "./",
-      "description": "Sports odds API for developers and AI agents, with prices from sportsbooks and prediction markets. Skills to fetch odds, shop lines, find arbitrage and work out bet maths."
+      "description": "Build NBA dashboards and compare Premier League odds offline. Connect to the sports odds API for current prices, line shopping and arbitrage. Includes betting calculators."
     }
   ]
 }

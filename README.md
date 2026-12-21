@@ -6,6 +6,8 @@ Sports odds API for developers and AI agents, with prices from sportsbooks and p
 
 This repository holds the setup for the hosted MCP server and a small program that gives you the same tools from your own computer. Use whichever your AI app supports.
 
+**Have a saved odds file?** [Build an NBA dashboard or compare Premier League prices offline](#offline-skills). Both skills include fictional data and run without an account or an MCP connection.
+
 ## Install it locally
 
 You need Node.js 20 or newer, git, and a dino.markets API key. Get a free key at https://dino.markets/signup/. One command starts the program, with the key in `DINO_API_KEY`:
@@ -123,18 +125,54 @@ Transport is Streamable HTTP. Sign in with a dino.markets account when your AI a
 
 ## Skills
 
-Agent skills that work with the same API key:
+Connecting the MCP server gives your agent API tools. Install skills separately to give it instructions and local scripts for specific tasks.
 
-- `sports-odds`: get odds, games, leagues and books.
-- `line-shopping`: the best price on each side across books.
-- `arbitrage-finder`: price gaps between books and the stake split.
-- `bet-calculator`: parlay, round robin, teaser, hedge, Kelly, expected value and no-vig maths, each with a free calculator at https://dino.markets/tools/odds-calculator/
+### Offline skills
 
-**Claude Code:** `/plugin marketplace add dino-markets/dino-markets-mcp`, then `/plugin install dino-markets@dino-markets`.
+| Task | Example result | Download | Getting started |
+| --- | --- | --- | --- |
+| [Build an NBA moneyline dashboard](skills/build-odds-dashboard/SKILL.md) | [Portable HTML](https://dino.markets/downloads/odds/nba) | [Dashboard ZIP](https://dino.markets/downloads/odds/build-odds-dashboard-1.0.0-rc.1.zip) | [NBA guide](https://dino.markets/guides/build-an-odds-comparison-website/?utm_source=github&utm_medium=skill&utm_campaign=build-odds-dashboard) |
+| [Compare Premier League full-time odds](skills/compare-sports-odds/SKILL.md) | [Markdown](https://dino.markets/downloads/odds/epl.md) or [JSON](https://dino.markets/downloads/odds/epl.json) | [Comparison ZIP](https://dino.markets/downloads/odds/compare-sports-odds-1.0.0-rc.1.zip) | [Comparison guide](https://dino.markets/guides/sports-odds-in-claude-through-mcp/?utm_source=github&utm_medium=skill&utm_campaign=compare-sports-odds) |
 
-**Any agent that reads skills:** `npx skills add dino-markets/dino-markets-mcp`, or copy a folder from `skills/` into your agent's skills folder.
+Try either example from the repository root with Python 3.9 or newer. Choose a new filename for the dashboard. The comparison prints a report to the terminal.
+
+```sh
+python3 -B skills/build-odds-dashboard/scripts/build_dashboard.py --output nba.html
+python3 -B skills/compare-sports-odds/scripts/compare.py skills/compare-sports-odds/assets/epl-ties.json
+```
+
+Switch between American and decimal prices in the NBA file. In the Premier League example, Acorn and Fir share the highest home price and Maple is paused. Both examples are fictional.
+
+For your own games, use a compatible per-book export that you have permission to use. Keep API keys out of files and prompts. Both skills evaluate freshness at capture time and exclude prices older than 60 minutes by default. The dashboard and report are static. Retrieving current odds is a separate, authorized request that may spend credits.
+
+### Other skills
+
+- [sports-odds](skills/sports-odds/SKILL.md) retrieves odds, games, leagues and books.
+- [line-shopping](skills/line-shopping/SKILL.md) finds the best price on each side across books.
+- [arbitrage-finder](skills/arbitrage-finder/SKILL.md) identifies price gaps and calculates the stake split.
+- [bet-calculator](skills/bet-calculator/SKILL.md) covers parlays, round robins, teasers, hedges, Kelly, expected value, arbitrage and no-vig math. [Try the free calculators](https://dino.markets/tools/).
+
+### Install skills
+
+For a client that supports skill folders, copy the desired folder from [skills/](skills/) or extract the individual ZIP. Keep the scripts, assets and agent metadata alongside `SKILL.md`. Review the scripts before enabling them. The two offline skills require a client that can run Python, or you can run the commands above yourself.
+
+To select one with the [skills CLI](https://github.com/vercel-labs/skills), run the corresponding command.
+
+```sh
+npx skills add dino-markets/dino-markets-mcp --skill build-odds-dashboard
+npx skills add dino-markets/dino-markets-mcp --skill compare-sports-odds
+```
+
+For the full Claude Code plugin, run `/plugin marketplace add dino-markets/dino-markets-mcp`, then `/plugin install dino-markets@dino-markets`. [Claude Code plugin reference](https://code.claude.com/docs/en/plugins/manifest-reference).
 
 ## What you can ask
+
+With the offline skills installed, try either prompt.
+
+- “Use the fictional NBA sample to build a two-book dashboard. Show when each quote updated.”
+- “Compare the Premier League example in epl-ties.json. Keep every tied leader and explain the gaps.”
+
+With an authorized API connection, you can ask for current information.
 
 - "What are the odds for tonight's NBA games?"
 - "Compare the moneyline for this game across books."
