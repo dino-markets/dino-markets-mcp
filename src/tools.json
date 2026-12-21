@@ -3,20 +3,21 @@
     {
       "name": "get_odds",
       "title": "Get odds",
-      "description": "Games with their books, markets and prices: one league, or the games named by event_ids. 1 credit per returned game with prices, up to 100 games (12 priced games cost 12 credits); an answer with no prices is free. A named game that finished in the last 72 hours comes with its score and no prices, and a merged id answers with the surviving game. Example: league \"nba\", markets [\"moneyline\"], limit 5.",
+      "description": "Prices for one league's games, or for the games named by event_ids. view best (the default, also when only a region is named): for each market, the best sportsbook price per outcome on the lines most books offer, among the sportsbooks of the region you named, else, when no books are named, of the account's region when it is known (scope is the region, or all), with the number of books and exchanges and prediction markets listed apart; every other priced line is counted: other_lines holds a line that sportsbooks price but that is not one of the two shown, or that none of the scope's sportsbooks price, and exchange_lines a line no sportsbook prices, only exchanges. view books (the default when books is given): one row per book, and an oversize per-book answer comes back as the best view of the same games, and the answer says so. 1 credit per returned game with prices, up to 100 games (12 priced games cost 12 credits); an answer with no prices is free. A named game that is over and started in the last 72 hours comes with its result when there is one and no prices, and a merged id answers with the surviving game. Answers are normally at most 45,000 characters; a game that was charged is always in the answer, with at least one market's prices. Example: league \"nba\", limit 3.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "alternates": {
             "default": false,
-            "description": "true adds the non-main lines of spread, total, team total, corner, card, set handicap and player markets, each marked main false. Default false: main lines only.",
+            "description": "true adds the non-main lines of spread, total, team total, corner, card, set handicap and player markets, each marked main false in the books view (the best view shows the two lines most books offer). Default false: main lines only.",
             "type": "boolean"
           },
           "books": {
-            "description": "Book keys from list_coverage. Default: every book.",
+            "description": "Book keys from list_coverage; a name written another way, such as \"Draft Kings\", is read as the one book it matches and the answer says so; a name that fits several books is refused, free, with up to five of them listed. Default: every book. At most 50.",
             "items": {
               "type": "string"
             },
+            "maxItems": 50,
             "type": "array"
           },
           "cursor": {
@@ -28,21 +29,22 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 100,
             "type": "array"
           },
           "league": {
-            "description": "League key from list_coverage. Required unless event_ids is given. Example: \"nba\".",
+            "description": "League key from list_coverage; case, spaces and hyphens do not matter, and a name customers use for one competition, such as premier league, works (the answer says how it was read). A name that fits more than one league is refused, free, with up to five of them listed. A name that fits none, or one that is only close, such as ufc, is an unknown league, free, with up to five nearest keys. Required unless event_ids is given. Example: \"nba\".",
             "type": "string"
           },
           "limit": {
-            "default": 25,
-            "description": "Games per page.",
+            "default": 10,
+            "description": "Games per page, up to 100. Default 10. Answers are normally at most 45,000 characters: when that many games would not fit, the limit is lowered (the answer says so) and next_cursor continues. A game that was charged is always in the answer, with at least one market's prices.",
             "maximum": 100,
             "minimum": 1,
             "type": "integer"
           },
           "markets": {
-            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total, corners_spread, cards_total, cards_spread and correct_score are soccer markets that come only when named here; a correct_score outcome is named home goals first, as \"2-1\". cards_total and cards_spread count cards by each book's own rule: SportyBet and Betika count a yellow card as 1 and a red card as 2. set_spread is a tennis match's handicap in sets and comes only when named here. halftime_fulltime is a soccer game's half-time and full-time result together: nine outcomes named \"<half>/<full>\", each part a team or Draw, as \"Chelsea/Draw\". odd_even_total is whether a game's goals add up odd or even, with the outcomes Odd and Even; period=h1 gives the first half. Both come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
+            "description": "Market keys. For a match winner use moneyline_3way for home, draw or away (usual in soccer), moneyline for two outcomes (usual in basketball or tennis). Keep explicit choices. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total, corners_spread, cards_total, cards_spread and correct_score are soccer markets that come only when named here, as does corners_1x2 (which side takes more corners, or Draw); a correct_score outcome is named home goals first, as \"2-1\". cards_total and cards_spread count cards by each book's own rule: SportyBet and Betika count a yellow card as 1 and a red card as 2. set_spread is a tennis match's handicap in sets and comes only when named here. halftime_fulltime is a soccer game's half-time and full-time result together: nine outcomes named \"<half>/<full>\", each part a team or Draw, as \"Chelsea/Draw\". odd_even_total is whether a game's goals add up odd or even, with the outcomes Odd and Even; period=h1 gives the first half. Both come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field. A key ending in _lay is the lay side of that market at Betfair Exchange, Matchbook or Smarkets: the same period, line and outcomes, priced at the best odds there to bet against. Lay markets come only when named here, with current prices only.",
             "items": {
               "enum": [
                 "moneyline",
@@ -62,6 +64,7 @@
                 "set_spread",
                 "halftime_fulltime",
                 "odd_even_total",
+                "corners_1x2",
                 "player_points",
                 "player_rebounds",
                 "player_assists",
@@ -80,10 +83,69 @@
                 "player_pass_completions",
                 "player_pass_tds",
                 "player_1st_td",
-                "player_double_double"
+                "player_double_double",
+                "player_rush_attempts",
+                "player_rush_reception_yds",
+                "player_pass_yds_alternate",
+                "player_rush_yds_alternate",
+                "player_reception_yds_alternate",
+                "player_receptions_alternate",
+                "player_pass_tds_alternate",
+                "player_points_alternate",
+                "player_rebounds_alternate",
+                "player_assists_alternate",
+                "player_threes_alternate",
+                "player_points_rebounds",
+                "player_points_assists",
+                "player_rebounds_assists",
+                "player_points_rebounds_alternate",
+                "player_points_assists_alternate",
+                "player_rebounds_assists_alternate",
+                "player_points_rebounds_assists_alternate",
+                "player_triple_double",
+                "player_first_basket",
+                "player_goals_alternate",
+                "player_shots_on_goal_alternate",
+                "player_goal_scorer_first",
+                "player_last_td",
+                "player_tds_over",
+                "player_sacks_alternate",
+                "player_pass_interceptions",
+                "player_pass_longest_completion",
+                "player_rush_longest",
+                "player_reception_longest",
+                "player_pass_rush_yds",
+                "player_rush_attempts_alternate",
+                "player_pass_attempts_alternate",
+                "player_pass_completions_alternate",
+                "player_pass_interceptions_alternate",
+                "player_rush_reception_yds_alternate",
+                "player_pass_rush_yds_alternate",
+                "player_shots_on_target_alternate",
+                "player_to_receive_card",
+                "player_power_play_points",
+                "moneyline_lay",
+                "moneyline_3way_lay",
+                "spread_lay",
+                "total_lay",
+                "outright_lay",
+                "both_teams_to_score_lay",
+                "draw_no_bet_lay",
+                "double_chance_lay",
+                "corners_total_lay",
+                "cards_total_lay",
+                "team_total_lay",
+                "correct_score_lay",
+                "halftime_fulltime_lay",
+                "odd_even_total_lay",
+                "player_pass_yds_lay",
+                "player_rush_yds_lay",
+                "player_reception_yds_lay",
+                "player_1st_td_lay"
               ],
               "type": "string"
             },
+            "maxItems": 30,
             "type": "array"
           },
           "period": {
@@ -106,7 +168,7 @@
             "type": "string"
           },
           "region": {
-            "description": "Keep only the books of one region. With books, both must match. A region with no book answers empty and free.",
+            "description": "Keep only the books of one region, a grouping of books in our catalogue; it does not mean a book takes customers from your country. With books, both must match. A region with no book answers empty and free.",
             "enum": [
               "us",
               "us2",
@@ -133,21 +195,14 @@
             "type": "string"
           },
           "status": {
-            "description": "Which games: scheduled, live, finished or all. Default: scheduled and live, plus any finished game named in event_ids. finished lists games that started in the last 72 hours and are over, newest first, with their final score. all lists all three, oldest start first.",
+            "description": "One or several states, comma separated, such as \"scheduled,live\": scheduled, delayed, live, suspended, finished, postponed, cancelled, abandoned, retired, walkover, ended, removed, all (all is every state). Default: games not over (scheduled, delayed, live, suspended), plus a finished game named in event_ids. A list of states a game is over in (finished, which includes ended, and the others) comes newest first, and finished lists games that started in the last 72 hours with their final score; games that started longer ago need a plan with history. At most 12 states. all lists every state, oldest start first.",
+            "type": "string"
+          },
+          "view": {
+            "description": "best: for each market, the best sportsbook price per outcome on the lines most books offer, taken among the sportsbooks of the region you named, else, when no books are named, of the account's region when it is known (scope says which; all_books counts the sportsbooks that price the market among the books left after any books or region you named), with exchanges and prediction markets listed apart (the default; a region you name scopes it to that region). books: one row per book, as the API gives it (the default when books is given); a per-book answer over the size limit comes back as the best view of the same games, and the answer says so.",
             "enum": [
-              "scheduled",
-              "delayed",
-              "live",
-              "suspended",
-              "finished",
-              "postponed",
-              "cancelled",
-              "abandoned",
-              "retired",
-              "walkover",
-              "ended",
-              "removed",
-              "all"
+              "best",
+              "books"
             ],
             "type": "string"
           }
@@ -164,15 +219,16 @@
     {
       "name": "list_events",
       "title": "List events",
-      "description": "Games without prices: one league, or the games named by event_ids, each with its id, teams, start time, status and score (null when none is known). 1 credit per game listed; an empty list is free. markets is checked but does not narrow the list. Example: league \"nba\".",
+      "description": "Games without prices: one league, or the games named by event_ids, each with its id, teams, start time, status and score (null when none is known). A list too long for the size limit loses the participants of each game with a home and away; a game with none, an outright, keeps as many as fit. If it is still too long, the empty fields go too. 1 credit per game listed; an empty list is free. markets is checked but does not narrow the list. Example: league \"nba\".",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "books": {
-            "description": "Book keys from list_coverage. Default: every book.",
+            "description": "Book keys from list_coverage; a name written another way, such as \"Draft Kings\", is read as the one book it matches and the answer says so; a name that fits several books is refused, free, with up to five of them listed. Default: every book. At most 50.",
             "items": {
               "type": "string"
             },
+            "maxItems": 50,
             "type": "array"
           },
           "cursor": {
@@ -184,21 +240,22 @@
             "items": {
               "type": "string"
             },
+            "maxItems": 100,
             "type": "array"
           },
           "league": {
-            "description": "League key from list_coverage. Required unless event_ids is given. Example: \"nba\".",
+            "description": "League key from list_coverage; case, spaces and hyphens do not matter, and a name customers use for one competition, such as premier league, works (the answer says how it was read). A name that fits more than one league is refused, free, with up to five of them listed. A name that fits none, or one that is only close, such as ufc, is an unknown league, free, with up to five nearest keys. Required unless event_ids is given. Example: \"nba\".",
             "type": "string"
           },
           "limit": {
-            "default": 25,
-            "description": "Games per page.",
+            "default": 10,
+            "description": "Games per page, up to 100. Default 10. When that many games would not fit the size limit the limit is lowered (the answer says so) and next_cursor continues.",
             "maximum": 100,
             "minimum": 1,
             "type": "integer"
           },
           "markets": {
-            "description": "Market keys. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total, corners_spread, cards_total, cards_spread and correct_score are soccer markets that come only when named here; a correct_score outcome is named home goals first, as \"2-1\". cards_total and cards_spread count cards by each book's own rule: SportyBet and Betika count a yellow card as 1 and a red card as 2. set_spread is a tennis match's handicap in sets and comes only when named here. halftime_fulltime is a soccer game's half-time and full-time result together: nine outcomes named \"<half>/<full>\", each part a team or Draw, as \"Chelsea/Draw\". odd_even_total is whether a game's goals add up odd or even, with the outcomes Odd and Even; period=h1 gives the first half. Both come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field.",
+            "description": "Market keys. For a match winner use moneyline_3way for home, draw or away (usual in soccer), moneyline for two outcomes (usual in basketball or tennis). Keep explicit choices. Default: a game's moneyline, moneyline_3way, spread and total; an outright's outright. both_teams_to_score, draw_no_bet, double_chance, corners_total, corners_spread, cards_total, cards_spread and correct_score are soccer markets that come only when named here, as does corners_1x2 (which side takes more corners, or Draw); a correct_score outcome is named home goals first, as \"2-1\". cards_total and cards_spread count cards by each book's own rule: SportyBet and Betika count a yellow card as 1 and a red card as 2. set_spread is a tennis match's handicap in sets and comes only when named here. halftime_fulltime is a soccer game's half-time and full-time result together: nine outcomes named \"<half>/<full>\", each part a team or Draw, as \"Chelsea/Draw\". odd_even_total is whether a game's goals add up odd or even, with the outcomes Odd and Even; period=h1 gives the first half. Both come only when named here. team_total is one team's own points or goals and comes only when named here, one market per team and line, with the team in the team field. The player_* keys are player markets: they come only when named here, one market per player and line, with the player in the player field. A key ending in _lay is the lay side of that market at Betfair Exchange, Matchbook or Smarkets: the same period, line and outcomes, priced at the best odds there to bet against. Lay markets come only when named here, with current prices only.",
             "items": {
               "enum": [
                 "moneyline",
@@ -218,6 +275,7 @@
                 "set_spread",
                 "halftime_fulltime",
                 "odd_even_total",
+                "corners_1x2",
                 "player_points",
                 "player_rebounds",
                 "player_assists",
@@ -236,14 +294,73 @@
                 "player_pass_completions",
                 "player_pass_tds",
                 "player_1st_td",
-                "player_double_double"
+                "player_double_double",
+                "player_rush_attempts",
+                "player_rush_reception_yds",
+                "player_pass_yds_alternate",
+                "player_rush_yds_alternate",
+                "player_reception_yds_alternate",
+                "player_receptions_alternate",
+                "player_pass_tds_alternate",
+                "player_points_alternate",
+                "player_rebounds_alternate",
+                "player_assists_alternate",
+                "player_threes_alternate",
+                "player_points_rebounds",
+                "player_points_assists",
+                "player_rebounds_assists",
+                "player_points_rebounds_alternate",
+                "player_points_assists_alternate",
+                "player_rebounds_assists_alternate",
+                "player_points_rebounds_assists_alternate",
+                "player_triple_double",
+                "player_first_basket",
+                "player_goals_alternate",
+                "player_shots_on_goal_alternate",
+                "player_goal_scorer_first",
+                "player_last_td",
+                "player_tds_over",
+                "player_sacks_alternate",
+                "player_pass_interceptions",
+                "player_pass_longest_completion",
+                "player_rush_longest",
+                "player_reception_longest",
+                "player_pass_rush_yds",
+                "player_rush_attempts_alternate",
+                "player_pass_attempts_alternate",
+                "player_pass_completions_alternate",
+                "player_pass_interceptions_alternate",
+                "player_rush_reception_yds_alternate",
+                "player_pass_rush_yds_alternate",
+                "player_shots_on_target_alternate",
+                "player_to_receive_card",
+                "player_power_play_points",
+                "moneyline_lay",
+                "moneyline_3way_lay",
+                "spread_lay",
+                "total_lay",
+                "outright_lay",
+                "both_teams_to_score_lay",
+                "draw_no_bet_lay",
+                "double_chance_lay",
+                "corners_total_lay",
+                "cards_total_lay",
+                "team_total_lay",
+                "correct_score_lay",
+                "halftime_fulltime_lay",
+                "odd_even_total_lay",
+                "player_pass_yds_lay",
+                "player_rush_yds_lay",
+                "player_reception_yds_lay",
+                "player_1st_td_lay"
               ],
               "type": "string"
             },
+            "maxItems": 30,
             "type": "array"
           },
           "region": {
-            "description": "Keep only the books of one region. With books, both must match. A region with no book answers empty and free.",
+            "description": "Keep only the books of one region, a grouping of books in our catalogue; it does not mean a book takes customers from your country. With books, both must match. A region with no book answers empty and free.",
             "enum": [
               "us",
               "us2",
@@ -270,22 +387,7 @@
             "type": "string"
           },
           "status": {
-            "description": "Which games: scheduled, live, finished or all. Default: scheduled and live, plus any finished game named in event_ids. finished lists games that started in the last 72 hours and are over, newest first, with their final score. all lists all three, oldest start first.",
-            "enum": [
-              "scheduled",
-              "delayed",
-              "live",
-              "suspended",
-              "finished",
-              "postponed",
-              "cancelled",
-              "abandoned",
-              "retired",
-              "walkover",
-              "ended",
-              "removed",
-              "all"
-            ],
+            "description": "One or several states, comma separated, such as \"scheduled,live\": scheduled, delayed, live, suspended, finished, postponed, cancelled, abandoned, retired, walkover, ended, removed, all (all is every state). Default: games not over (scheduled, delayed, live, suspended), plus a finished game named in event_ids. A list of states a game is over in (finished, which includes ended, and the others) comes newest first, and finished lists games that started in the last 72 hours with their final score; games that started longer ago need a plan with history. At most 12 states. all lists every state, oldest start first.",
             "type": "string"
           }
         },
@@ -301,10 +403,44 @@
     {
       "name": "list_coverage",
       "title": "List coverage",
-      "description": "Every league and book key the other tools accept. Leagues come with sport, name, kind (game or outright) and has_scores; books with the regions that select them. Free.",
+      "description": "The league and book keys the other tools accept. With no arguments: every sport with its league keys, and the book keys grouped by region. With sport (one sport's leagues) or search (words from a league or book name or key, case and punctuation ignored): the full rows, leagues with sport, name, kind (game or outright) and has_scores, books with the regions that select them. With both, the leagues are searched inside the sport and the books are searched as usual. A search that matches too much comes back as keys only, with a note asking for a narrower search. Free.",
       "inputSchema": {
         "additionalProperties": false,
-        "properties": {},
+        "properties": {
+          "search": {
+            "description": "Words from a league or book name or key; returns the matching leagues and books with their rows. Example: \"premier league\".",
+            "type": "string"
+          },
+          "sport": {
+            "description": "One sport: its leagues, with names, kinds and scores. Example: \"basketball\".",
+            "enum": [
+              "americanfootball",
+              "aussierules",
+              "bandy",
+              "baseball",
+              "basketball",
+              "boxing",
+              "cricket",
+              "darts",
+              "esports",
+              "floorball",
+              "futsal",
+              "golf",
+              "handball",
+              "icehockey",
+              "mma",
+              "motorsport",
+              "rugbyleague",
+              "rugbyunion",
+              "snooker",
+              "soccer",
+              "tabletennis",
+              "tennis",
+              "volleyball"
+            ],
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "annotations": {
