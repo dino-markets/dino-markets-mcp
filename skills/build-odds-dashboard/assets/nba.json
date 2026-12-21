@@ -1,0 +1,101 @@
+{
+  "sample": true,
+  "as_of": "2026-12-02T15:10:14Z",
+  "events": [
+    {
+      "id": "00000000000000000000000000000001",
+      "kind": "game",
+      "sport": "basketball",
+      "league": "nba",
+      "start_time": "2026-12-03T00:10:00Z",
+      "live": false,
+      "status": "scheduled",
+      "ended_at": null,
+      "score": null,
+      "result": null,
+      "participants": [
+        {
+          "id": "p_demo0",
+          "name": "Demo North",
+          "role": "home"
+        },
+        {
+          "id": "p_demo1",
+          "name": "Demo South",
+          "role": "away"
+        }
+      ],
+      "home": {
+        "id": "p_demo0",
+        "name": "Demo North"
+      },
+      "away": {
+        "id": "p_demo1",
+        "name": "Demo South"
+      },
+      "books": [
+        {
+          "key": "demo_1",
+          "name": "Demo Book 1",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.100",
+                  "american": "+110"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.800",
+                  "american": "-125"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "demo_2",
+          "name": "Demo Book 2",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:01:00Z",
+              "outcomes": [
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.833",
+                  "american": "-120"
+                },
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.000",
+                  "american": "+100"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": null
+}

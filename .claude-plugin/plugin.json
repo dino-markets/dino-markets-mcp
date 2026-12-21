@@ -1,8 +1,8 @@
 {
   "name": "dino-markets",
   "displayName": "dino.markets",
-  "description": "Sports odds API for developers and AI agents, with prices from sportsbooks and prediction markets. Skills to fetch odds, shop lines, find arbitrage and work out bet maths.",
-  "version": "1.0.0",
+  "description": "Build NBA dashboards and compare Premier League odds offline. Connect to the sports odds API for current prices, line shopping and arbitrage. Includes betting calculators.",
+  "version": "1.1.0",
   "author": {
     "name": "dino.markets",
     "email": "support@dino.markets",
@@ -16,7 +16,11 @@
     "odds",
     "betting",
     "prediction-markets",
-    "api"
+    "api",
+    "nba",
+    "premier-league",
+    "odds-comparison",
+    "offline-dashboard"
   ],
   "documentationUrl": "https://dino.markets/docs",
   "privacyPolicyUrl": "https://dino.markets/privacy",
