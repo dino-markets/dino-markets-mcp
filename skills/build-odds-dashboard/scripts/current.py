@@ -16,23 +16,27 @@ MAX = 4 * 1024 * 1024
 COVERAGE_NOTE = "Dino flagged coverage for this request. Prices may be incomplete or come from a fallback feed."
 
 def valid_event(value):
-    return isinstance(value, str) and re.fullmatch('[a-zA-Z0-9]{32}', value) and not value.startswith('0'*28)
+    return isinstance(value, str) and re.fullmatch('[a-f0-9]{32}', value) and not value.startswith('0'*28)
 
 def plan(league, books=None, event=None):
     params = dict(league=league, markets=MARKETS[league], limit=1)
     if books is not None:
         keys = books.split(',')
         if (len(keys) > (2 if league == 'nba' else 20) or len(set(keys)) != len(keys)
-                or any(not re.fullmatch('[a-z0-9][a-z0-9_-]{0,63}', x) or x.startswith('demo_') for x in keys)):
+                or any(not re.fullmatch('[a-z0-9][a-z0-9_-]{0,63}', x) or x.startswith(('demo_', 'dino_')) for x in keys)):
             raise ValueError('Supply distinct real book keys, up to two for NBA. Omit --books for automatic selection.')
         params['books'] = books
     if event is not None:
         if not valid_event(event):
-            raise ValueError('Use a real 32-character Dino event ID or omit --event for the next match.')
+            raise ValueError('Use a 32-character lowercase hex Dino event ID or omit --event for one available match.')
         params['event_ids'] = event
     return '/v2/odds?' + urlencode(params, safe=',')
 
-def read_once(path, token):
+class UnexpectedCharge(ValueError):
+    """Stop a recurring run if the API does not confirm the planned charge."""
+
+
+def read_once(path, token, *, max_charge=1):
     connection = http.client.HTTPSConnection(HOST,timeout=15,context=ssl.create_default_context())
     try:
         connection.request('GET',path,headers={'Authorization':'Bearer '+token,'Accept':'application/json','X-Client':'dino-skills'})
@@ -42,6 +46,11 @@ def read_once(path, token):
         body=res.read(MAX+1)
         if len(body)>MAX:
             raise ValueError('Oversized response. Select fewer books.')
+        if max_charge is not None:
+            last = res.getheader("X-Requests-Last", "")
+            if not re.fullmatch("[0-9]{1,9}", last) or int(last) > max_charge:
+                raise UnexpectedCharge("Missing or unexpected credit charge. Check usage before continuing.")
+            print(f"API reported {int(last)} credit(s) used for this request.", flush=True)
         data = json.loads(body)
         # Never copy arbitrary response headers into an agent prompt or export.
         if isinstance(data, dict) and res.getheader('X-Dino-Hint', '').strip():
@@ -108,6 +117,8 @@ def main(argv=None,send=read_once):
             raise ValueError('Configure DINO_API_KEY privately. No request sent.')
         try:
             response = send(path, token)
+        except UnexpectedCharge as err:
+            raise ValueError(str(err)) from None
         except ValueError as err:
             # Preserve only the fixed HTTP status message rather than echoing response text.
             if re.fullmatch(r'Dino returned HTTP [0-9]{3}\. Check access and usage before another request\.', str(err)):

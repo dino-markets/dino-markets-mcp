@@ -1,0 +1,33 @@
+:root{--bg:#fff;--ink:#171717;--muted:#666;--faint:#999;--on-dark:#ddd;--line:#e7e7e7;--card:#f6f6f6;--pink:#ff72bb;--pink-soft:#fff1f7;--accent:#fb4fa8;--white:#fff;--soft:#f3f3f3;--line-strong:#d4d4d4;--pink-line:#ffd6ea;--up:#1a7a42;--chart-3:#9b8cf0;--chart-4:#f2a65a;--text-sm:13px;--text-base:15px;--text-lead:17px;--text-title:20px;--display-sm:32px;--sans:'Inter Variable',system-ui,-apple-system,sans-serif;--head:'Bricolage Grotesque Variable','Inter Variable',system-ui,sans-serif;--peach:#ff9f6e;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input,pre,code,kbd,samp{font:inherit}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit;cursor:pointer}
+button,.pill{touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+::selection{background:var(--pink-line);color:var(--ink)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg button:focus-visible{outline-offset:-2px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+p{line-height:1.55}
+
+.board .team .initials{display:grid;place-items:center;color:var(--ink);font-family:var(--head);width:64px;height:64px;font-size:var(--text-title);font-weight:500}
+.board .team-name{min-width:0;overflow-wrap:anywhere}
+.board .notice{padding:10px 14px;border-radius:10px;font-size:var(--text-sm);background:var(--card);overflow-wrap:anywhere}
+.board .notice p:last-child{margin-bottom:0}
+@media(max-width:740px){.board .team .initials{width:44px;height:44px;font-size:var(--text-base)}}
+
+/* Keep the same outer content width and team badges as the Dino site. */
+.wrap{--wrap-pad:48px;max-width:1344px;padding:0 var(--wrap-pad);margin:0 auto}
+@media(max-width:1100px){.wrap{--wrap-pad:32px}}
+@media(max-width:800px){.wrap{--wrap-pad:24px}}
+@media(max-width:620px){.wrap{--wrap-pad:20px}}
+@media(max-width:380px){.wrap{--wrap-pad:16px}}
+.logo-disc{flex-shrink:0;box-sizing:border-box;width:var(--disc,36px);height:var(--disc,36px);padding:calc(var(--disc,36px)*.16 - 1px);border-radius:50%;background:#fff;border:1px solid #e7e7e7;object-fit:contain}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{transition:none!important;animation:none!important}}

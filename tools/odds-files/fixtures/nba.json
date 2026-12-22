@@ -1,0 +1,155 @@
+{
+  "sample": true,
+  "as_of": "2026-12-02T15:10:14Z",
+  "events": [
+    {
+      "id": "00000000000000000000000000000001",
+      "kind": "game",
+      "sport": "basketball",
+      "league": "nba",
+      "start_time": "2026-12-03T00:10:00Z",
+      "live": false,
+      "status": "scheduled",
+      "ended_at": null,
+      "score": null,
+      "result": null,
+      "participants": [
+        {
+          "id": "p_demo0",
+          "name": "Lakeside",
+          "role": "home"
+        },
+        {
+          "id": "p_demo1",
+          "name": "Copper Bay",
+          "role": "away"
+        }
+      ],
+      "home": {
+        "id": "p_demo0",
+        "name": "Lakeside"
+      },
+      "away": {
+        "id": "p_demo1",
+        "name": "Copper Bay"
+      },
+      "books": [
+        {
+          "key": "acorn",
+          "name": "Acorn",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Lakeside",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.250",
+                  "american": "+125"
+                },
+                {
+                  "name": "Copper Bay",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.800",
+                  "american": "-125"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "maple",
+          "name": "Maple",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": true,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Lakeside",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Copper Bay",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "4.000",
+                  "american": "+300"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "fir",
+          "name": "Fir",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "first_half",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Lakeside",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Copper Bay",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "4.000",
+                  "american": "+300"
+                }
+              ]
+            },
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:01:00Z",
+              "outcomes": [
+                {
+                  "name": "Copper Bay",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.833",
+                  "american": "-120"
+                },
+                {
+                  "name": "Lakeside",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.000",
+                  "american": "+100"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": null
+}

@@ -1,0 +1,359 @@
+{
+  "sample": true,
+  "as_of": "2026-12-02T15:10:14Z",
+  "events": [
+    {
+      "id": "00000000000000000000000000000002",
+      "kind": "game",
+      "sport": "soccer",
+      "league": "epl",
+      "start_time": "2026-12-03T19:30:00Z",
+      "live": false,
+      "status": "scheduled",
+      "ended_at": null,
+      "score": null,
+      "result": null,
+      "participants": [
+        {
+          "id": "p_demo2",
+          "name": "Port Town",
+          "role": "home"
+        },
+        {
+          "id": "p_demo3",
+          "name": "Elm United",
+          "role": "away"
+        }
+      ],
+      "home": {
+        "id": "p_demo2",
+        "name": "Port Town"
+      },
+      "away": {
+        "id": "p_demo3",
+        "name": "Elm United"
+      },
+      "books": [
+        {
+          "key": "acorn",
+          "name": "Acorn",
+          "markets": [
+            {
+              "key": "moneyline_3way",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "2.400",
+                  "american": "+140"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "3.200",
+                  "american": "+220"
+                },
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "3.100",
+                  "american": "+210"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "maple",
+          "name": "Maple",
+          "markets": [
+            {
+              "key": "moneyline_3way",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": true,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "4.000",
+                  "american": "+300"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "fir",
+          "name": "Fir",
+          "markets": [
+            {
+              "key": "moneyline_3way",
+              "period": "first_half",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "4.000",
+                  "american": "+300"
+                }
+              ]
+            },
+            {
+              "key": "moneyline_3way",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:01:00Z",
+              "outcomes": [
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "3.000",
+                  "american": "+200"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "3.100",
+                  "american": "+210"
+                },
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "2.400",
+                  "american": "+140"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000000000000000000000000004",
+      "kind": "game",
+      "sport": "soccer",
+      "league": "epl",
+      "start_time": "2026-12-18T12:30:00Z",
+      "live": false,
+      "status": "scheduled",
+      "ended_at": null,
+      "score": null,
+      "result": null,
+      "participants": [
+        {
+          "id": "p_demo2",
+          "name": "Port Town",
+          "role": "home"
+        },
+        {
+          "id": "p_demo3",
+          "name": "Elm United",
+          "role": "away"
+        }
+      ],
+      "home": {
+        "id": "p_demo2",
+        "name": "Port Town"
+      },
+      "away": {
+        "id": "p_demo3",
+        "name": "Elm United"
+      },
+      "books": [
+        {
+          "key": "acorn",
+          "name": "Acorn",
+          "markets": [
+            {
+              "key": "moneyline_3way",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "5.000",
+                  "american": "+400"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "3.200",
+                  "american": "+220"
+                },
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "3.100",
+                  "american": "+210"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "maple",
+          "name": "Maple",
+          "markets": [
+            {
+              "key": "moneyline_3way",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": true,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "4.000",
+                  "american": "+300"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "fir",
+          "name": "Fir",
+          "markets": [
+            {
+              "key": "moneyline_3way",
+              "period": "first_half",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T14:51:24Z",
+              "outcomes": [
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "4.000",
+                  "american": "+300"
+                },
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "4.000",
+                  "american": "+300"
+                }
+              ]
+            },
+            {
+              "key": "moneyline_3way",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:01:00Z",
+              "outcomes": [
+                {
+                  "name": "Elm United",
+                  "participant_id": "p_demo3",
+                  "side": "away",
+                  "price": "3.000",
+                  "american": "+200"
+                },
+                {
+                  "name": "Draw",
+                  "participant_id": null,
+                  "side": "draw",
+                  "price": "3.100",
+                  "american": "+210"
+                },
+                {
+                  "name": "Port Town",
+                  "participant_id": "p_demo2",
+                  "side": "home",
+                  "price": "2.400",
+                  "american": "+140"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": null
+}

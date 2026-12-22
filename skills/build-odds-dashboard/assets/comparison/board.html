@@ -1,0 +1,70 @@
+<div class="board">
+<template id="board-icons">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-right" data-name="ArrowLeftRight" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-column" data-name="ChartNoAxesColumn" aria-hidden="true"><path d="M5 21v-6"></path><path d="M12 21V3"></path><path d="M19 21V9"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-pie" data-name="ChartPie" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" data-name="Check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" data-name="ChevronDown" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" data-name="ChevronRight" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers2 lucide-layers-2" data-name="Layers2" aria-hidden="true"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z"></path><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trophy" data-name="Trophy" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"></path><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"></path><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"></path></svg></template>
+<div class="board-title">
+<h1>$heading</h1><button id="browse" hidden aria-haspopup="dialog">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers2 lucide-layers-2" aria-hidden="true"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z"></path><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845"></path></svg> All markets <b>$market_count</b></button></div>
+<div class="court">
+<svg viewBox="0 0 900 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="floor"><g stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="450" cy="80" r="59"></circle><circle cx="450" cy="80" r="52"></circle><path d="M450 0V160 M0 34H89V126H0 M900 34H811V126H900 M0 55H19V105H0 M900 55H881V105H900"></path><circle cx="89" cy="80" r="34"></circle><circle cx="811" cy="80" r="34"></circle><circle cx="28" cy="80" r="9"></circle><circle cx="872" cy="80" r="9"></circle><circle cx="28" cy="80" r="142"></circle><circle cx="872" cy="80" r="142"></circle></g></svg>
+<div class="match">$away<span class="vs">vs</span>$home</div>
+<div class="tip">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg> Tipoff · $start</div></div>
+<div class="status"><span>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock3 lucide-clock-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6h4"></path></svg> <time datetime="$iso">Snapshot · $captured</time></span><span>$source</span></div>$notes
+<section id="summary" class="linecard">$summary
+<p id="loadNote" role="status">Interactive charts require JavaScript.</p></section>
+<section id="oddsPanel" class="linecard" aria-label="Market comparison" hidden>
+<div class="top">
+<div id="tabs"></div>
+<div id="format"><button id="dec" aria-pressed="true">Decimal</button><button id="us" aria-pressed="false">American</button></div></div>
+<div class="filters"><select id="kind" aria-label="Market"></select><select id="period" aria-label="Period"></select><select id="venue" aria-label="Venue type"></select><select id="person" aria-label="Player or team"></select></div>
+<section id="history" aria-label="Historical movement">
+<div class="hbar">
+<h2><button aria-expanded="true" id="fold" aria-controls="graph">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg> <span id="hTitle">Line movement</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h2>
+<div class="hfilters"><select id="outcome" aria-label="Chart outcome"></select><button id="changeBooks" aria-haspopup="dialog">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg><span id="howMany"></span>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div>
+<div id="graph">
+<div id="seriesKeys" aria-label="Highlight a source"></div>
+<div id="plot" tabindex="0" role="slider" aria-label="Recorded observations" aria-orientation="horizontal">
+<svg id="canvas" aria-hidden="true"></svg><output id="hovercard" hidden></output></div>
+<div class="hlegend"><span id="histKey"><i></i>History</span><span id="quoteKey"><i></i>Snapshot · $snapshot_day</span><span id="gapKey"><i></i>Gap</span><span class="clock">UTC</span></div></div></section>
+<div id="compare">
+<h2>
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-table2 lucide-table-2" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"></path></svg> <span id="tableTitle">Compare prices</span></h2><select id="line" aria-label="Line for price comparison"></select></div>
+<div id="prices" aria-live="polite"></div>
+<div class="foot"><span hidden id="source"></span><button id="more"></button><span id="highest">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trophy" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"></path><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"></path><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"></path></svg> Highest price</span></div></section>
+<article hidden id="prob" class="linecard splitcard"></article>
+<details>
+<summary>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Snapshot details
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div class="extra">
+<p>$detail</p>
+<p>Choose up to four sources. Select a name to highlight its line. Each pair of values runs from the first observation to the snapshot. “Hist.” marks a final historical value when the snapshot is missing. Available sources vary by market.</p>
+<p>Steps follow each source’s main line or price until its last observation. Colours alternate when values match. Diamonds show individual snapshot quotes. Shading marks a gap between the archive and the snapshot. Hover, tap or use the arrow keys to compare. American odds use a decimal scale with converted labels.</p>
+<p>The line selector filters only the table. It compares all sources of the selected type at that exact line, even if they’re hidden on the chart. Quotes older than $minutes minutes at capture are excluded. When the same line is repeated, the newest quote takes priority. The trophy marks the highest recorded price for each side, including ties. The no-vig split uses the median of each book’s normalized implied probabilities from complete pairs. Alternate lines, lay markets and first basket have no chart here.</p></div></details>
+<p class="links"><a href="https://dino.markets/odds/nba/">NBA odds</a> · <a href="https://dino.markets/docs/history/">Odds history API</a></p>
+<dialog id="catalog" aria-label="All markets">
+<div class="dhead">
+<h2>All markets</h2><button id="close" aria-label="Close">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<p>$inventory</p>
+<div id="menu"></div></dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+<div class="dhead">
+<h2 id="pickerTitle">Compare sportsbooks</h2><button id="cancelPick" aria-label="Cancel">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><input type="search" placeholder="Search" autocomplete="off" id="findBook" aria-label="Search sources">
+<div id="choices"></div>
+<div class="apply-row"><span id="selectionCount" aria-live="polite"></span><button id="applyPick">Apply
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button></div></dialog></div>

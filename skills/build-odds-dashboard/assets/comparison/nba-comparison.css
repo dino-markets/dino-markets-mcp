@@ -1,0 +1,152 @@
+/* The page uses the same header and footer as /odds/nba/. Keep the chart controls local. */
+.board{max-width:1010px;width:calc(100% - 40px);margin:26px auto 42px;font:400 var(--text-base)/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.board [hidden]{display:none!important}
+.board :is(h1,h2,h3,.team-name){font:500 var(--text-title)/1.15 var(--head);margin:0;letter-spacing:-.03em}
+.board :is(h1,.team-name){font-size:var(--display-sm)}
+.board :where(.board-title,.status,.top,.cap,.hbar,#compare,.dhead,.apply-row,.foot,.splitlabels,.book,.filters,#tabs,#format,.team,.tip,.hfilters,.hlegend,.hlegend span,.status span,.foot span,.best,h2,button,summary){display:flex;align-items:center;gap:8px}
+.board :is(.board-title,.status,.top,.cap,.hbar,#compare,.dhead,.apply-row,.foot,.splitlabels){justify-content:space-between}
+.board :is(button,select,#findBook){cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--white);padding:7px 10px;font:500 var(--text-sm)/1.3 var(--sans);max-width:100%;min-width:0}
+.board :is(button,select):hover{background:var(--card)}
+.board #browse,.board #applyPick{border-radius:30px;padding-inline:14px}
+.board #browse b{padding:2px 6px;background:var(--soft);border-radius:20px}
+.board :is(.board-title,.cap){margin-bottom:15px}
+.board .court{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:var(--ink);color:var(--white);padding:19px 0 14px}
+.board .floor{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.105}
+.board .match{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);text-align:center;align-items:center}
+.board .team{justify-content:center;gap:16px;text-align:left}
+.board .team:last-child{flex-direction:row-reverse;text-align:right}
+.board .logo-disc{background:var(--white);border-radius:50%;object-fit:contain;padding:5px}
+.board :is(.tip,.team small){display:block;font:400 var(--text-sm)/1.5 var(--sans);letter-spacing:0;color:var(--on-dark);margin-top:4px}
+.board .court .tip{display:flex;justify-content:center;margin-top:10px}
+.board :is(.status,.foot,.links,.sub,.splitlabels,summary,#loadNote){font-size:var(--text-sm);color:var(--muted)}
+.board .status{margin:12px 2px}
+.board .linecard,.board .extra{border:1px solid var(--line);border-radius:18px;margin-top:12px;padding:18px 22px 0}
+.board :is(.top,.filters,.hbar,.cap,.status){flex-wrap:wrap}
+.board #tabs{gap:3px}
+.board :is(#tabs,#format,.foot) button{background:transparent;border-color:transparent}
+.board :is(#tabs,#format,.foot) button:hover{background:var(--card)}
+.board #tabs [aria-pressed=true]{background:var(--pink-soft);border-color:var(--pink-line)}
+.board #format{background:var(--soft);padding:3px;gap:1px;border-radius:30px}
+.board #format button{border-radius:24px;padding:5px 10px}
+.board #format [aria-pressed=true],.board #applyPick{background:var(--ink);color:var(--white)}
+.board .filters{margin-top:12px}
+.board :is(#history,#compare){border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.board #fold{font:inherit;letter-spacing:inherit;border:0;background:transparent;padding:0}
+.board :is(#fold[aria-expanded=true],details[open] summary) svg:last-child,.board #more.open svg{transform:rotate(180deg)}
+.board .hfilters{margin-left:auto}
+.board #compare{margin-bottom:6px;flex-wrap:wrap}
+.board #history[hidden]+#compare:has(#line[hidden]){display:none}
+.board #seriesKeys{display:flex;flex-wrap:wrap;gap:8px 12px;margin:10px 0 4px}
+.board #seriesKeys button{border-color:transparent;gap:9px;padding:5px}
+.board #seriesKeys [aria-pressed=true]{border-color:var(--series-color)}
+.board #seriesKeys :is(strong,span){display:flex;align-items:center;gap:6px;min-width:0}
+.board #seriesKeys strong{flex-shrink:0;font-weight:400;color:var(--muted);white-space:nowrap}
+.board #seriesKeys b{font-weight:500;color:var(--ink)}
+.board #seriesKeys em{font-style:normal}
+.board #seriesKeys i{flex-shrink:0;width:15px;height:4px;border-radius:4px;background:var(--series-color)}
+.board #seriesKeys .quiet{opacity:.65}
+.board #canvas .quiet{opacity:.12}
+.board #plot{position:relative;height:214px;touch-action:pan-y;cursor:crosshair}
+.board #canvas{display:block;width:100%;height:100%;overflow:visible;font-size:var(--text-sm)}
+.board #hovercard{position:absolute;top:4px;z-index:1;background:var(--ink);color:var(--white);padding:10px 12px;border-radius:10px;pointer-events:none;max-width:100%;font-size:var(--text-sm)}
+.board #hovercard div{display:flex;gap:7px;align-items:center;line-height:1.7}
+.board #hovercard i{width:8px;height:8px;border-radius:50%}
+.board #hovercard b{margin-left:auto;padding-left:12px}
+.board #hovercard :is(span,time){color:var(--on-dark)}
+.board .hlegend{margin-top:6px;gap:16px;font-size:var(--text-sm);color:var(--muted)}
+.board .hlegend i{display:block;background:var(--muted);width:14px;height:3px;border-radius:4px}
+.board #quoteKey i{width:8px;height:8px;border-radius:1px;transform:rotate(45deg)}
+.board #gapKey i{background:repeating-linear-gradient(135deg,var(--faint) 0 1px,var(--white) 1px 3px);width:11px;height:10px}
+.board .clock{margin-left:auto}
+.board table{border-collapse:collapse;table-layout:fixed;width:100%}
+.board :is(th,td){padding:8px 0;border-bottom:1px solid var(--line);text-align:center;font-weight:500}
+.board th:first-child{text-align:left;width:35%}
+.board :is(thead th,.age){font-weight:400;color:var(--muted);font-size:var(--text-sm)}
+.board .age{width:10%}
+.board td{font-size:var(--text-title);letter-spacing:-.02em}
+.board .book{overflow-wrap:anywhere;gap:12px}
+.board :is(.logo,.seal,#seriesKeys img,#choices img){border-radius:50%;object-fit:contain}
+.board :is(.logo,.seal){width:28px;height:28px;border:1px solid var(--line)}
+.board .seal{display:grid;place-items:center;background:var(--soft);flex-shrink:0;font-style:normal}
+.board .best{display:inline-flex;padding:4px 16px;font-weight:500;border:1px solid var(--pink-line);border-radius:10px;background:var(--pink-soft)}
+.board .dot{display:inline-block;width:9px;height:9px;background:var(--pink);margin-right:7px;border-radius:50%}
+.board .dot.north{background:var(--peach)}
+.board .dot.neutral{background:var(--muted)}
+.board .reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.board .foot{min-height:46px}
+.board #highest{margin-left:auto}
+.board #more{padding:5px 2px}
+.board .splitcard{padding-bottom:20px}
+.board .splitlabels{margin-bottom:10px}
+.board .splitlabels .north{margin:0 0 0 6px}
+.board .track{display:block;background:var(--peach);border-radius:12px;overflow:hidden;height:12px}
+.board .track i{display:block;background:var(--pink);height:100%;border-right:2px solid var(--white)}
+.board summary{cursor:pointer;list-style:none;padding:16px 0;width:fit-content}
+.board summary::-webkit-details-marker{display:none}
+.board .extra{margin:0;line-height:1.55}
+.board .links a{text-decoration:underline;text-underline-offset:3px}
+.board dialog{border:1px solid var(--line);border-radius:20px;background:var(--white);color:var(--ink);width:min(460px,95vw);max-height:85dvh;padding:0 20px 14px;overscroll-behavior:contain}
+.board dialog::backdrop{background:rgb(0 0 0/.4)}
+body:has(.board dialog[open]){overflow:hidden}
+.board .dhead{padding:16px 0 10px;position:sticky;top:0;background:var(--white);z-index:1}
+.board .dhead button{padding:6px;border-radius:50%}
+.board dialog p,.board .apply-row{font-size:var(--text-sm);color:var(--muted)}
+.board #menu h3{font-size:var(--text-lead);background:var(--pink-soft);padding:8px 11px;border-radius:8px;margin:12px 0 4px}
+.board #menu button{width:100%;padding:11px 7px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.board #menu small{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:var(--text-sm)}
+.board #menu button svg{width:16px;flex-shrink:0}
+.board #findBook{width:100%;padding:9px;cursor:text}
+.board #choices{height:min(44vh,360px);margin:10px 0;overflow:auto;overscroll-behavior:contain}
+.board #choices label{display:flex;gap:10px;align-items:center;padding:10px;border-radius:9px;cursor:pointer}
+.board #choices label:hover{background:var(--card)}
+.board #choices label:has(:checked){background:var(--pink-soft)}
+.board #choices label:has(:disabled),.board #applyPick:disabled{opacity:.5;cursor:default}
+.board #choices input{margin:0;accent-color:var(--ink);width:16px;height:16px}
+@media(max-width:870px){
+.board #seriesKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.board #seriesKeys:has(button:nth-child(4)),.board #seriesKeys:not(:has(button:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+.board #seriesKeys button{flex-direction:column;align-items:flex-start;gap:4px;padding:4px 0}
+.board #seriesKeys span{width:100%;gap:4px}
+.board #seriesKeys span b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board #seriesKeys i{width:11px}
+.board #seriesKeys img,.board #tabs svg{display:none}
+.board #seriesKeys strong{gap:3px;font-size:var(--text-sm)}
+.board #format{margin-left:auto}
+}
+@media(max-width:740px){
+.board{width:calc(100% - 24px);margin-top:14px}
+.board :is(h1,.team-name){font-size:var(--text-title)}
+.board h2{font-size:var(--text-lead)}
+.board :is(.team,.team:last-child){flex-direction:column;gap:5px;text-align:center}
+.board .match{grid-template-columns:1fr 24px 1fr}
+.board .logo-disc{width:44px;height:44px;padding:3px}
+.board .linecard{padding:12px 9px 0}
+.board .splitcard{padding-bottom:14px}
+.board #tabs{width:100%;justify-content:space-between;gap:0;flex-wrap:wrap}
+.board #tabs button{padding:6px 2px}
+.board :is(button,select){padding:5px 6px}
+.board :is(#fold,.hfilters,.hlegend span,.best,.book){gap:4px}
+.board .hlegend{gap:9px;flex-wrap:wrap}
+.board #plot{height:186px}
+.board #compare h2{font-size:var(--text-base)}
+.board #compare h2 svg,.board th .dot,.board .s3 .age,.board .s3 .best svg{display:none}
+.board #line{max-width:54%}
+.board :is(.logo,.seal){width:19px;height:19px}
+.board .book{font-size:var(--text-sm)}
+.board .best{padding:4px}
+.board .best svg{width:12px}
+.board td{font-size:var(--text-lead)}
+.board .s3 td{font-size:var(--text-base)}
+.board .s3 th:first-child{width:30%}
+}
+@media(max-width:480px){
+.board #seriesKeys{display:flex;flex-direction:column;gap:0}
+.board #seriesKeys button{flex-direction:row;justify-content:space-between}
+.board .board-title svg,.board .clock,.board #changeBooks svg:first-child{display:none}
+.board .hlegend{gap:7px}
+.board .hlegend span{gap:3px}
+.board #compare{gap:6px}
+.board #line{max-width:100%}
+.board #compare h2{font-size:var(--text-sm)}
+.board #browse{padding-inline:7px}
+}
