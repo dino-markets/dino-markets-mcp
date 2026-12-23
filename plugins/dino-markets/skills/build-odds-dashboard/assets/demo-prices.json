@@ -1,0 +1,1193 @@
+{
+  "sample": true,
+  "as_of": "2026-12-02T15:10:14Z",
+  "events": [
+    {
+      "id": "00000000000000000000000000000001",
+      "kind": "game",
+      "sport": "basketball",
+      "league": "nba",
+      "start_time": "2026-12-03T00:10:00Z",
+      "live": false,
+      "status": "scheduled",
+      "ended_at": null,
+      "score": null,
+      "result": null,
+      "participants": [
+        {
+          "id": "p_demo0",
+          "name": "Demo North",
+          "role": "home"
+        },
+        {
+          "id": "p_demo1",
+          "name": "Demo South",
+          "role": "away"
+        }
+      ],
+      "home": {
+        "id": "p_demo0",
+        "name": "Demo North"
+      },
+      "away": {
+        "id": "p_demo1",
+        "name": "Demo South"
+      },
+      "books": [
+        {
+          "key": "demo_1",
+          "name": "Demo Book 1",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.100",
+                  "american": "+110"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.800",
+                  "american": "-125"
+                }
+              ]
+            },
+            {
+              "key": "spread",
+              "period": "game",
+              "line": "-1.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "-1.5"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "1.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "game",
+              "line": "225.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "225.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "225.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "h1",
+              "line": "112.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "112.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "112.5"
+                }
+              ]
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "111.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "111.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "111.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo0",
+                "name": "Demo North"
+              }
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "113.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "113.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "113.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo1",
+                "name": "Demo South"
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "23.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "23.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "23.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "6.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "6.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "6.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "20.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "20.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "20.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "3.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:00:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "3.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "3.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            }
+          ]
+        },
+        {
+          "key": "demo_2",
+          "name": "Demo Book 2",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.000",
+                  "american": "+100"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.833",
+                  "american": "-120"
+                }
+              ]
+            },
+            {
+              "key": "spread",
+              "period": "game",
+              "line": "-1.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "-1.5"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "1.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "game",
+              "line": "225.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "225.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "225.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "h1",
+              "line": "112.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "112.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "112.5"
+                }
+              ]
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "111.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "111.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "111.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo0",
+                "name": "Demo North"
+              }
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "113.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "113.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "113.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo1",
+                "name": "Demo South"
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "23.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "23.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "23.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "6.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "6.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "6.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "20.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "20.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "20.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "3.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:04:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "3.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "3.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            }
+          ]
+        },
+        {
+          "key": "demo_3",
+          "name": "Demo Book 3",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.200",
+                  "american": "+120"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.750",
+                  "american": "-133"
+                }
+              ]
+            },
+            {
+              "key": "spread",
+              "period": "game",
+              "line": "-2.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "-2.5"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "2.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "game",
+              "line": "224.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "224.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "224.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "h1",
+              "line": "111.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "111.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "111.5"
+                }
+              ]
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "111.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "111.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "111.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo0",
+                "name": "Demo North"
+              }
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "113.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "113.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "113.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo1",
+                "name": "Demo South"
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "23.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "23.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "23.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "6.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "6.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "6.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "20.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "20.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "20.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "3.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:08:00Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "3.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "3.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            }
+          ]
+        },
+        {
+          "key": "demo_4",
+          "name": "Demo Book 4",
+          "markets": [
+            {
+              "key": "moneyline",
+              "period": "game",
+              "line": null,
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "2.100",
+                  "american": "+110"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.800",
+                  "american": "-125"
+                }
+              ]
+            },
+            {
+              "key": "spread",
+              "period": "game",
+              "line": "-1.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Demo North",
+                  "participant_id": "p_demo0",
+                  "side": "home",
+                  "price": "1.910",
+                  "american": "-110",
+                  "point": "-1.5"
+                },
+                {
+                  "name": "Demo South",
+                  "participant_id": "p_demo1",
+                  "side": "away",
+                  "price": "1.900",
+                  "american": "-111",
+                  "point": "1.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "game",
+              "line": "225.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "225.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "225.5"
+                }
+              ]
+            },
+            {
+              "key": "total",
+              "period": "h1",
+              "line": "112.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "112.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "112.5"
+                }
+              ]
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "111.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "111.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "111.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo0",
+                "name": "Demo North"
+              }
+            },
+            {
+              "key": "team_total",
+              "period": "game",
+              "line": "113.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "113.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "113.5"
+                }
+              ],
+              "team": {
+                "id": "p_demo1",
+                "name": "Demo South"
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "23.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "23.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "23.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "6.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "6.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "6.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Guard",
+                "id": null
+              }
+            },
+            {
+              "key": "player_points",
+              "period": "game",
+              "line": "20.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "20.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "20.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            },
+            {
+              "key": "player_assists",
+              "period": "game",
+              "line": "3.5",
+              "main": true,
+              "paused": false,
+              "updated_at": "2026-12-02T15:09:12Z",
+              "outcomes": [
+                {
+                  "name": "Over",
+                  "participant_id": null,
+                  "side": "over",
+                  "price": "1.930",
+                  "american": "-108",
+                  "point": "3.5"
+                },
+                {
+                  "name": "Under",
+                  "participant_id": null,
+                  "side": "under",
+                  "price": "1.880",
+                  "american": "-114",
+                  "point": "3.5"
+                }
+              ],
+              "player": {
+                "name": "Demo Center",
+                "id": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_cursor": null
+}

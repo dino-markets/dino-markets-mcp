@@ -1,0 +1,716 @@
+{
+  "sample": true,
+  "as_of": "2026-12-02T14:30:00Z",
+  "event": {
+    "id": "00000000000000000000000000000001",
+    "kind": "game",
+    "sport": "basketball",
+    "league": "nba",
+    "start_time": "2026-12-03T00:10:00Z",
+    "live": false,
+    "status": "scheduled",
+    "ended_at": null,
+    "score": null,
+    "result": null,
+    "participants": [
+      {
+        "id": "p_demo0",
+        "name": "Demo North",
+        "role": "home"
+      },
+      {
+        "id": "p_demo1",
+        "name": "Demo South",
+        "role": "away"
+      }
+    ],
+    "home": {
+      "id": "p_demo0",
+      "name": "Demo North"
+    },
+    "away": {
+      "id": "p_demo1",
+      "name": "Demo South"
+    }
+  },
+  "history": [
+    {
+      "book": "demo_1",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "2.000",
+        "american": "+100"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:21:00Z",
+          "price": "2.100",
+          "american": "+110"
+        },
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "2.050",
+          "american": "+105"
+        },
+        {
+          "at": "2026-12-02T14:10:00Z",
+          "price": "2.000",
+          "american": "+100"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_1",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.900",
+        "american": "-111"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:21:00Z",
+          "price": "1.850",
+          "american": "-118"
+        },
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.900",
+          "american": "-111"
+        },
+        {
+          "at": "2026-12-02T14:10:00Z",
+          "price": "1.910",
+          "american": "-110"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_1",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "-1.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "-2.5"
+        },
+        {
+          "at": "2026-12-02T14:10:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "-1.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_1",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "1.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "2.5"
+        },
+        {
+          "at": "2026-12-02T14:10:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "1.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_1",
+      "market": "total",
+      "period": "game",
+      "outcome": "Over",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "223.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:21:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "224.5"
+        },
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "223.5"
+        },
+        {
+          "at": "2026-12-02T14:10:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "224.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_1",
+      "market": "total",
+      "period": "game",
+      "outcome": "Under",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "223.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:21:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "224.5"
+        },
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "223.5"
+        },
+        {
+          "at": "2026-12-02T14:10:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "224.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_2",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:09:00Z",
+        "price": "2.050",
+        "american": "+105"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:25:00Z",
+          "price": "2.000",
+          "american": "+100"
+        },
+        {
+          "at": "2026-12-02T13:06:00Z",
+          "price": "2.100",
+          "american": "+110"
+        },
+        {
+          "at": "2026-12-02T14:14:00Z",
+          "price": "2.050",
+          "american": "+105"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_2",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:09:00Z",
+        "price": "1.860",
+        "american": "-116"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:25:00Z",
+          "price": "1.900",
+          "american": "-111"
+        },
+        {
+          "at": "2026-12-02T13:06:00Z",
+          "price": "1.850",
+          "american": "-118"
+        },
+        {
+          "at": "2026-12-02T14:14:00Z",
+          "price": "1.900",
+          "american": "-111"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_2",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:09:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "-1.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:25:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "-2.5"
+        },
+        {
+          "at": "2026-12-02T14:14:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "-1.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_2",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:09:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "1.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:25:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "2.5"
+        },
+        {
+          "at": "2026-12-02T14:14:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "1.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_2",
+      "market": "total",
+      "period": "game",
+      "outcome": "Over",
+      "open": {
+        "at": "2026-12-02T10:09:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "222.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:25:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "223.5"
+        },
+        {
+          "at": "2026-12-02T13:06:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "224.5"
+        },
+        {
+          "at": "2026-12-02T14:14:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "225.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_2",
+      "market": "total",
+      "period": "game",
+      "outcome": "Under",
+      "open": {
+        "at": "2026-12-02T10:09:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "222.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:25:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "223.5"
+        },
+        {
+          "at": "2026-12-02T13:06:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "224.5"
+        },
+        {
+          "at": "2026-12-02T14:14:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "225.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_3",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:13:00Z",
+        "price": "2.100",
+        "american": "+110"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:29:00Z",
+          "price": "2.000",
+          "american": "+100"
+        },
+        {
+          "at": "2026-12-02T13:10:00Z",
+          "price": "2.200",
+          "american": "+120"
+        },
+        {
+          "at": "2026-12-02T14:18:00Z",
+          "price": "2.050",
+          "american": "+105"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_3",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:13:00Z",
+        "price": "1.800",
+        "american": "-125"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:29:00Z",
+          "price": "1.910",
+          "american": "-110"
+        },
+        {
+          "at": "2026-12-02T13:10:00Z",
+          "price": "1.760",
+          "american": "-132"
+        },
+        {
+          "at": "2026-12-02T14:18:00Z",
+          "price": "1.890",
+          "american": "-112"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_3",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:13:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "-2.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:29:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "-1.5"
+        },
+        {
+          "at": "2026-12-02T14:18:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "-2.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_3",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:13:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "2.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:29:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "1.5"
+        },
+        {
+          "at": "2026-12-02T14:18:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "2.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_3",
+      "market": "total",
+      "period": "game",
+      "outcome": "Over",
+      "open": {
+        "at": "2026-12-02T10:13:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "223.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:29:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "222.5"
+        },
+        {
+          "at": "2026-12-02T13:10:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "223.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_3",
+      "market": "total",
+      "period": "game",
+      "outcome": "Under",
+      "open": {
+        "at": "2026-12-02T10:13:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "223.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:29:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "222.5"
+        },
+        {
+          "at": "2026-12-02T13:10:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "223.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_4",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "2.000",
+        "american": "+100"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:21:00Z",
+          "price": "2.100",
+          "american": "+110"
+        },
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "2.050",
+          "american": "+105"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_4",
+      "market": "moneyline",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.900",
+        "american": "-111"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:21:00Z",
+          "price": "1.850",
+          "american": "-118"
+        },
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.900",
+          "american": "-111"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_4",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo North",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "-1.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "-2.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_4",
+      "market": "spread",
+      "period": "game",
+      "outcome": "Demo South",
+      "open": {
+        "at": "2026-12-02T10:05:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "1.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T13:02:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "2.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_4",
+      "market": "total",
+      "period": "game",
+      "outcome": "Over",
+      "open": {
+        "at": "2026-12-02T10:25:00Z",
+        "price": "1.910",
+        "american": "-110",
+        "point": "224.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:51:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "225.5"
+        },
+        {
+          "at": "2026-12-02T12:52:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "224.5"
+        },
+        {
+          "at": "2026-12-02T13:40:00Z",
+          "price": "1.910",
+          "american": "-110",
+          "point": "225.5"
+        }
+      ],
+      "close": null
+    },
+    {
+      "book": "demo_4",
+      "market": "total",
+      "period": "game",
+      "outcome": "Under",
+      "open": {
+        "at": "2026-12-02T10:25:00Z",
+        "price": "1.900",
+        "american": "-111",
+        "point": "224.5"
+      },
+      "changes": [
+        {
+          "at": "2026-12-02T11:51:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "225.5"
+        },
+        {
+          "at": "2026-12-02T12:52:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "224.5"
+        },
+        {
+          "at": "2026-12-02T13:40:00Z",
+          "price": "1.900",
+          "american": "-111",
+          "point": "225.5"
+        }
+      ],
+      "close": null
+    }
+  ]
+}

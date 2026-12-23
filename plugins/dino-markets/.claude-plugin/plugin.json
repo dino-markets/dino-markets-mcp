@@ -1,0 +1,35 @@
+{
+  "name": "dino-markets",
+  "displayName": "Dino Sports Odds Toolkit",
+  "description": "Compare sports odds across sportsbooks, build an NBA dashboard, and check Premier League prices. Try examples and odds calculations offline or connect Dino for current quotes.",
+  "version": "1.2.0",
+  "author": {
+    "name": "dino.markets",
+    "email": "support@dino.markets",
+    "url": "https://dino.markets"
+  },
+  "homepage": "https://dino.markets/",
+  "repository": "https://github.com/dino-markets/dino-markets-mcp",
+  "license": "MIT",
+  "keywords": [
+    "sports",
+    "odds",
+    "betting",
+    "prediction-markets",
+    "api",
+    "nba",
+    "premier-league",
+    "odds-comparison",
+    "offline-dashboard"
+  ],
+  "documentationUrl": "https://dino.markets/docs/",
+  "privacyPolicyUrl": "https://dino.markets/privacy/",
+  "termsOfServiceUrl": "https://dino.markets/terms/",
+  "supportUrl": "mailto:support@dino.markets",
+  "mcpServers": {
+    "dino-markets": {
+      "type": "http",
+      "url": "https://api.dino.markets/mcp"
+    }
+  }
+}
